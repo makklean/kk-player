@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
@@ -29,6 +30,10 @@ if (!fs.existsSync(jsZipSource)) {
 }
 fs.copyFileSync(jsZipSource, path.join(vendor, 'jszip.min.js'));
 html = html.replace(remoteJsZipTag, '<script src="./vendor/jszip.min.js"></script>');
+const mediaSessionBundle = path.join(vendor, 'media-session.js');
+const esbuildBin = path.join(root, 'node_modules', 'esbuild', 'bin', 'esbuild');
+execFileSync(process.execPath, [esbuildBin, path.join(root, 'scripts', 'media-session-entry.js'), '--bundle', '--format=iife', '--platform=browser', '--target=es2020', `--outfile=${mediaSessionBundle}`], { stdio: 'inherit' });
+html = html.replace(remoteJsZipTag, remoteJsZipTag + '\n<script src="./vendor/media-session.js"></script>');
 fs.writeFileSync(indexPath, html, 'utf8');
 
 console.log('Prepared offline-capable Capacitor web assets in www/.');
