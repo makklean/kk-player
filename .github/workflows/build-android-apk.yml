@@ -96,6 +96,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kk-player-debug-apk
-          path: android/app/build/outputs/apk/release/KK-Player-1.5.apk
+          path: android/app/build/outputs/apk/release/KK-Player-1.6.apk
           if-no-files-found: error
           retention-days: 14
