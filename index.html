@@ -1388,8 +1388,7 @@ function createListDragSession(row,type,id,startX,startY){
   }
 
   function setupMediaSession() {
-    if (!("mediaSession" in navigator)) return;
-    const session = navigator.mediaSession;
+    const session = ("mediaSession" in navigator) ? navigator.mediaSession : null;
     const handlers = {
       play: () => { if (currentAudio && currentAudio.paused) togglePauseCurrent(); },
       pause: () => { if (currentAudio && !currentAudio.paused) togglePauseCurrent(); },
@@ -1411,7 +1410,7 @@ function createListDragSession(row,type,id,startX,startY){
         }
       }
     };
-    Object.entries(handlers).forEach(([action, handler]) => {
+    if (session) Object.entries(handlers).forEach(([action, handler]) => {
       try { session.setActionHandler(action, handler); } catch (error) {}
     });
     const nativeSession = window.KKMediaSession;
